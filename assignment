@@ -1,0 +1,18 @@
+ML Concept Assignment: Prediction Model Analysis
+Task 1: Label Identification and Data Leakage
+Label: repeat_purchase_flag
+
+Justification: This is the target variable we want to predict. It indicates whether a customer made a repeat purchase (1) or not (0), which is the primary goal of the model.
+
+Data Leakage Column: discount_used_on_repeat_order
+
+Justification: This column contains information that is only available after a repeat purchase has occurred. Including this as a feature would allow the model to "cheat" by using future information, leading to unrealistic performance during training that fails in the real world.
+
+Task 2: Missing ML Workflow Steps
+Before proceeding to a complex model like Gradient Boosting, the following two critical steps must be performed:
+
+1. Exploratory Data Analysis (EDA)
+Importance: EDA helps us understand the underlying patterns, distributions, and anomalies in the data. For example, checking the correlation between days_since_last_order and the likelihood of a repeat purchase helps in identifying key drivers of the label. Without EDA, we risk training a model on noisy or biased data.
+
+2. Feature Engineering & Selection
+Importance: This step involves creating new features (like 'Total Spend' by multiplying avg_order_value and order_count) and removing irrelevant ones (like customer_id). High-quality features are often more important for model performance than the complexity of the algorithm itself.
